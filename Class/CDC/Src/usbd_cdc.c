@@ -60,9 +60,7 @@ EndBSPDependencies */
 #include "usbd_ctlreq.h"
 
 #include "tim.h"
-
-// todo: fix this
-// #include "port.h"
+#include "port.h"
 
 // todo: usb_cb
 serial_callback_t usb_idle_cb = NULL;    // packet_received_485
@@ -610,7 +608,7 @@ static uint8_t USBD_CDC_DataOut(USBD_HandleTypeDef *pdev, uint8_t epnum)
   {
     HAL_TIM_OC_Start_IT(&USB_TIMER, TIM_CHANNEL_1);
 
-    // usb_idle_cb(PORT_USB, SERIAL_EVENT_IDLE);
+    usb_idle_cb(PORT_USB, SERIAL_EVENT_IDLE);
   }
 
   return (uint8_t)USBD_OK;
