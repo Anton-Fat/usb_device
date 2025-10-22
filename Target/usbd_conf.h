@@ -2,7 +2,7 @@
 /**
   ******************************************************************************
   * @file           : usbd_conf.h
-  * @version        : v2.0_Cube
+  * @version        : v1.0_Cube
   * @brief          : Header for usbd_conf.c file.
   ******************************************************************************
   * @attention
@@ -31,15 +31,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "main.h"
-
-#ifdef STM32F407
 #include "stm32f4xx.h"
 #include "stm32f4xx_hal.h"
-#endif
-#ifdef STM32F103
-#include "stm32f1xx.h"
-#include "stm32f1xx_hal.h"
-#endif
 
 /* USER CODE BEGIN INCLUDE */
 
@@ -78,9 +71,11 @@
 /*---------- -----------*/
 #define USBD_DEBUG_LEVEL     0U
 /*---------- -----------*/
-#define USBD_LPM_ENABLED     0U
+#define USBD_LPM_ENABLED     1U
 /*---------- -----------*/
-#define USBD_SELF_POWERED     1U
+#define USBD_SELF_POWERED     0U
+/*---------- -----------*/
+#define MSC_MEDIA_PACKET     512U
 
 /****************************************/
 /* #define for FS and HS identification */
